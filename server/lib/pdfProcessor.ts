@@ -1,4 +1,3 @@
-import pdfParse from 'pdf-parse';
 import { openai } from './openai';
 import type { ExtractedSlide } from '@shared/schema';
 
@@ -6,8 +5,10 @@ export async function extractContentFromPDF(
   buffer: Buffer,
   language: 'en' | 'zh'
 ): Promise<ExtractedSlide[]> {
-  // Parse PDF to extract text
-  const pdfData = await pdfParse(buffer);
+  // Parse PDF to extract text - using dynamic import for ESM compatibility
+  const { PDFParse } = await import('pdf-parse');
+  const pdfParse = new PDFParse();
+  const pdfData = await pdfParse.parse(buffer);
   const fullText = pdfData.text;
   const pageCount = pdfData.numpages;
 
