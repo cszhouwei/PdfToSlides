@@ -114,8 +114,11 @@ The application is configured to run with `npm run dev`:
 - Responsive: Mobile-first with breakpoints for tablet/desktop
 
 ## Recent Changes
-- Fixed pdf-parse ESM import compatibility using dynamic imports
-- Implemented complete bilingual support
+- **Fixed page-to-slide mapping**: Each PDF page now generates one independent slide (no merging)
+- Fixed pdf-parse ESM import using PDFParse constructor with data parameter
+- Fixed pptxgenjs ESM import using dynamic import with .default access
+- Improved AI prompts to preserve PDF page structure with clear separators
+- Implemented complete bilingual support (EN/中文)
 - Added dark mode with system preference detection
 - Created professional slide templates
 - Added comprehensive error handling
