@@ -1,4 +1,3 @@
-import PptxGenJS from 'pptxgenjs';
 import type { ExtractedSlide } from '@shared/schema';
 
 export async function generatePPTX(
@@ -6,6 +5,10 @@ export async function generatePPTX(
   filename: string,
   language: 'en' | 'zh'
 ): Promise<Buffer> {
+  // Dynamic import for ESM compatibility
+  const PptxGenJSModule = await import('pptxgenjs');
+  const PptxGenJS = PptxGenJSModule.default;
+  
   const pptx = new PptxGenJS();
 
   // Set presentation properties
