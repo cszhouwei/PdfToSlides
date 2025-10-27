@@ -7,10 +7,16 @@ export async function extractContentFromPDF(
 ): Promise<ExtractedSlide[]> {
   // Parse PDF to extract text - using dynamic import for ESM compatibility
   const { PDFParse } = await import('pdf-parse');
-  const pdfParse = new PDFParse();
-  const pdfData = await pdfParse.parse(buffer);
-  const fullText = pdfData.text;
-  const pageCount = pdfData.numpages;
+  
+  // Convert Buffer to Uint8Array for pdf-parse
+  const uint8Array = new Uint8Array(buffer);
+  const pdfParse = new PDFParse({ data: uint8Array });
+  
+  // Get info and text
+  const info = await pdfParse.getInfo();
+  const textResult = await pdfParse.getText();
+  const pageCount = info.total || 1;
+  const fullText = textResult.text;
 
   // Use OpenAI to analyze and structure the content
   const systemPrompt = language === 'zh' 
